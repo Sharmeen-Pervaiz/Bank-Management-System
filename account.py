@@ -14,7 +14,7 @@ class Account:
 # Account Module
 print("=== Bank Account Module ===")
 
-account_number = input("Enter Account Number: ")
+account_number = input("Enter Account : ")
 name = input("Enter Account Holder Name: ")
 
 account = Account(account_number, name)
