@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fund Transfer - Bank Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>🏦 MyBank</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="/">▦ Dashboard</a>
+            <a href="/account">👤 Account Management</a>
+            <a href="/deposit">💰 Deposit</a>
+            <a href="/withdraw">💳 Withdraw</a>
+            <a href="/transfer" class="active">⇄ Fund Transfer</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Bank Management System
+        </div>
+
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <div>
+                <h1>Fund Transfer</h1>
+                <p>Transfer money between bank accounts</p>
+            </div>
+
+            <div class="profile">👤 Admin</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Secure Money Transfer</h2>
+            <p>Transfer funds easily from one account to another.</p>
+        </section>
+
+        <div class="form-container">
+
+            <h2>Transfer Details</h2>
+
+            <form method="POST" action="/transfer">
+
+                <label for="sender_number">Sender Account Number</label>
+                <input
+                    type="text"
+                    id="sender_number"
+                    name="sender_number"
+                    placeholder="Enter sender account number"
+                    required
+                >
+
+                <label for="receiver_number">Receiver Account Number</label>
+                <input
+                    type="text"
+                    id="receiver_number"
+                    name="receiver_number"
+                    placeholder="Enter receiver account number"
+                    required
+                >
+
+                <label for="amount">Transfer Amount</label>
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    placeholder="Enter transfer amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit" class="submit-btn">
+                    Transfer Money
+                </button>
+
+            </form>
+
+            {% if message %}
+                {% if success %}
+                    <p class="success-message">{{ message }}</p>
+                {% else %}
+                    <p class="error-message">{{ message }}</p>
+                {% endif %}
+            {% endif %}
+
+        </div>
+
+        <div class="table-container">
+
+            <h2>Account Balances</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Account Number</th>
+                        <th>Account Holder</th>
+                        <th>Current Balance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for account in accounts %}
+                    <tr>
+                        <td>{{ account.account_number }}</td>
+                        <td>{{ account.name }}</td>
+                        <td>Rs. {{ "%.2f"|format(account.balance) }}</td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="3">No accounts available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

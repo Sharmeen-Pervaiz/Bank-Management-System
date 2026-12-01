@@ -1,12 +1,14 @@
 
 import importlib.util
+
+import importlib.util
 from pathlib import Path
 from unittest.mock import patch
 from contextlib import redirect_stdout
 import io
 
-# Load original fund-transfer.py
-file_path = Path(__file__).resolve().parents[2] / "fund-transfer.py"
+# Load fund_transfer.py from project root
+file_path = Path(__file__).resolve().parents[1] / "fund_transfer.py"
 
 spec = importlib.util.spec_from_file_location("fund_transfer", file_path)
 fund_transfer = importlib.util.module_from_spec(spec)
