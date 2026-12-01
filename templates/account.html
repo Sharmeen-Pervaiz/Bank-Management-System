@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🏦 MyBank</h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/account" class="active">Account Management</a>
+        <a href="/deposit">Deposit</a>
+        <a href="/withdraw">Withdraw</a>
+        <a href="/transfer">Fund Transfer</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        Bank Management System
+    </div>
+
+</div>
+
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Account Management</h1>
+            <p>Create and manage customer accounts</p>
+        </div>
+
+        <div class="profile">Admin</div>
+    </header>
+
+
+    <section class="welcome">
+        <h2>Create New Account</h2>
+        <p>Enter customer details to open a bank account.</p>
+    </section>
+
+
+    <div class="card">
+
+        <h2>Create Account</h2>
+
+        {% if message %}
+            {% if 'successfully' in message %}
+                <p class="success-message">{{ message }}</p>
+            {% else %}
+                <p class="error-message">{{ message }}</p>
+            {% endif %}
+        {% endif %}
+
+        <form method="POST" action="/account">
+
+            <label>Account Number</label>
+
+            <input
+                type="text"
+                name="account_number"
+                placeholder="Enter account number"
+                required
+            >
+
+            <label>Account Holder Name</label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter customer name"
+                required
+            >
+
+            <label>Initial Balance</label>
+
+            <input
+                type="text"
+                value="0"
+                disabled
+            >
+
+            <button type="submit" class="submit-btn">
+                Create Account
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <section class="quick-actions">
+
+        <h2>Registered Accounts</h2>
+
+        <div class="card">
+
+            <table width="100%" cellpadding="12">
+
+                <tr>
+                    <th>Account Number</th>
+                    <th>Customer Name</th>
+                    <th>Balance</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for acc in accounts %}
+
+                <tr>
+                    <td>{{ acc.account_number }}</td>
+
+                    <td>{{ acc.name }}</td>
+
+                    <td>
+                        Rs. {{ "%.2f"|format(acc.balance) }}
+                    </td>
+
+                    <td>
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_account_page', account_number=acc.account_number) }}"
+                            onsubmit="return confirm('Are you sure you want to delete this account?');"
+                        >
+
+                            <button
+                                type="submit"
+                                style="background-color: #dc3545; color: white; border: none; padding: 9px 15px; border-radius: 6px; cursor: pointer;"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        No accounts registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

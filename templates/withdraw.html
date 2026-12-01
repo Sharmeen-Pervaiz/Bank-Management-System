@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdraw - Bank Management System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>My Bank</h2>
+
+            <nav>
+                <a href="/">Dashboard</a>
+                <a href="/account">Account Management</a>
+                <a href="/deposit">Deposit</a>
+                <a href="/withdraw" class="active">Withdraw</a>
+                <a href="/transfer">Fund Transfer</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <h1>Withdraw Money</h1>
+            <p>Withdraw money from your bank account.</p>
+
+            <div class="form-container">
+
+                <h2>Withdrawal Details</h2>
+
+                <form method="POST" action="/withdraw">
+
+                    <label for="account_number">Account Number</label>
+                    <input
+                        type="text"
+                        id="account_number"
+                        name="account_number"
+                        placeholder="Enter account number"
+                        required
+                    >
+
+                    <label for="amount">Withdrawal Amount</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <button type="submit" class="submit-btn">
+                        Withdraw Money
+                    </button>
+
+                </form>
+
+                {% if message %}
+                    {% if success %}
+                        <p class="success-message">{{ message }}</p>
+                    {% else %}
+                        <p class="error-message">{{ message }}</p>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+
+            <div class="table-container">
+
+                <h2>Account Balances</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Account Number</th>
+                            <th>Account Holder</th>
+                            <th>Current Balance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for account in accounts %}
+                        <tr>
+                            <td>{{ account.account_number }}</td>
+                            <td>{{ account.name }}</td>
+                            <td>Rs. {{ "%.2f"|format(account.balance) }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="3">No accounts available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

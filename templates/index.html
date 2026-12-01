@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Management System | Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2 class="logo">🏦 MyBank</h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="/" class="active">▦ Dashboard</a>
+            <a href="/account">👤 Account Management</a>
+            <a href="/deposit">💰 Deposit</a>
+            <a href="/withdraw">💳 Withdraw</a>
+            <a href="/transfer">⇄ Fund Transfer</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            Bank Management System
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <header>
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to Bank Management System</p>
+            </div>
+
+            <div class="profile">
+                👤 Admin
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome">
+
+            <h2>Welcome Back!</h2>
+
+            <p>
+                Manage your banking activities
+                in one place.
+            </p>
+
+        </section>
+
+
+        <!-- ACCOUNT OVERVIEW -->
+        <section>
+
+            <h2 class="section-heading">
+                Account Overview
+            </h2>
+
+            <div class="cards">
+
+                <!-- TOTAL ACCOUNTS -->
+                <div class="card">
+
+                    <h3>Total Accounts</h3>
+
+                    <h1>{{ total_accounts }}</h1>
+
+                    <p>Registered Accounts</p>
+
+                </div>
+
+
+                <!-- TOTAL DEPOSITS -->
+                <div class="card">
+
+                    <h3>Total Deposits</h3>
+
+                    <h1>Rs. {{ "%.2f"|format(total_deposits) }}</h1>
+
+                    <p>Total Deposited Amount</p>
+
+                </div>
+
+
+                <!-- TOTAL WITHDRAWALS -->
+                <div class="card">
+
+                    <h3>Total Withdrawals</h3>
+
+                    <h1>Rs. {{ "%.2f"|format(total_withdrawals) }}</h1>
+
+                    <p>Total Withdrawn Amount</p>
+
+                </div>
+
+
+                <!-- FUND TRANSFERS -->
+                <div class="card">
+
+                    <h3>Fund Transfers</h3>
+
+                    <h1>{{ total_transfers }}</h1>
+
+                    <p>Total Successful Transactions</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BANKING SERVICES -->
+        <section class="quick-actions">
+
+            <h2>Banking Services</h2>
+
+            <div class="actions">
+
+                <!-- ACCOUNT MANAGEMENT -->
+                <a href="/account" class="action-card">
+
+                    <div class="service-icon">👤</div>
+
+                    <h3>Account Management</h3>
+
+                    <p>
+                        Create and manage customer
+                        bank accounts.
+                    </p>
+
+                    <span>Open Service →</span>
+
+                </a>
+
+
+                <!-- DEPOSIT -->
+                <a href="/deposit" class="action-card">
+
+                    <div class="service-icon">💰</div>
+
+                    <h3>Deposit</h3>
+
+                    <p>
+                        Deposit money into
+                        customer accounts.
+                    </p>
+
+                    <span>Open Service →</span>
+
+                </a>
+
+
+                <!-- WITHDRAW -->
+                <a href="/withdraw" class="action-card">
+
+                    <div class="service-icon">💳</div>
+
+                    <h3>Withdraw</h3>
+
+                    <p>
+                        Withdraw money from
+                        customer accounts.
+                    </p>
+
+                    <span>Open Service →</span>
+
+                </a>
+
+
+                <!-- FUND TRANSFER -->
+                <a href="/transfer" class="action-card">
+
+                    <div class="service-icon">⇄</div>
+
+                    <h3>Fund Transfer</h3>
+
+                    <p>
+                        Transfer funds between
+                        bank accounts.
+                    </p>
+
+                    <span>Open Service →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            © 2026 Bank Management System.
+            All Rights Reserved.
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
