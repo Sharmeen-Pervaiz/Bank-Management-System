@@ -6,8 +6,6 @@ class Account:
         self.balance = balance
 
     def display_account(self):
-        return {
-            "account_number": self.account_number,
-            "name": self.name,
-            "balance": self.balance
-        }
+        print(f"Account Number: {self.account_number}")
+        print(f"Account Holder: {self.name}")
+        print(f"Balance: {self.balance}")
