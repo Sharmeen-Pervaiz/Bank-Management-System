@@ -1,7 +1,7 @@
 
 import sqlite3
 
-DATABASE_NAME = "bank.db"
+DATABASE_NAME = "/tmp/bank.db"
 
 
 def get_connection():
