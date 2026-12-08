@@ -1,8 +1,13 @@
 
 import sqlite3
+import os
 
-DATABASE_NAME = "/tmp/bank.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+if os.environ.get("VERCEL"):
+    DATABASE_NAME = "/tmp/bank.db"
+else:
+    DATABASE_NAME = os.path.join(BASE_DIR, "bank.db")
 
 def get_connection():
     connection = sqlite3.connect(DATABASE_NAME)
@@ -104,15 +109,27 @@ def get_dashboard_stats():
     ).fetchone()[0]
 
     total_deposits = connection.execute(
-        "SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE transaction_type = 'Deposit'"
+        """
+        SELECT COALESCE(SUM(amount), 0)
+        FROM transactions
+        WHERE transaction_type = 'Deposit'
+        """
     ).fetchone()[0]
 
     total_withdrawals = connection.execute(
-        "SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE transaction_type = 'Withdraw'"
+        """
+        SELECT COALESCE(SUM(amount), 0)
+        FROM transactions
+        WHERE transaction_type = 'Withdraw'
+        """
     ).fetchone()[0]
 
     total_transfers = connection.execute(
-        "SELECT COUNT(*) FROM transactions WHERE transaction_type = 'Transfer'"
+        """
+        SELECT COUNT(*)
+        FROM transactions
+        WHERE transaction_type = 'Transfer'
+        """
     ).fetchone()[0]
 
     connection.close()
@@ -123,11 +140,54 @@ def get_dashboard_stats():
         "total_withdrawals": total_withdrawals,
         "total_transfers": total_transfers
     }
+
+
 def delete_account(account_number):
     connection = get_connection()
-    connection.execute(
-        "DELETE FROM accounts WHERE account_number = ?",
-        (account_number,)
-    )
-    connection.commit()
-    connection.close()
+
+    try:
+        # Check whether account exists
+        account = connection.execute(
+            """
+            SELECT balance FROM accounts
+            WHERE account_number = ?
+            """,
+            (account_number,)
+        ).fetchone()
+
+        if account is None:
+            raise ValueError("Account not found.")
+
+        # Account balance must be zero
+        if abs(account["balance"]) > 0.000001:
+            raise ValueError(
+                "Account balance must be zero before deletion."
+            )
+
+        # Delete related transaction history
+        connection.execute(
+            """
+            DELETE FROM transactions
+            WHERE sender_account = ?
+            OR receiver_account = ?
+            """,
+            (account_number, account_number)
+        )
+
+        # Delete account
+        connection.execute(
+            """
+            DELETE FROM accounts
+            WHERE account_number = ?
+            """,
+            (account_number,)
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
