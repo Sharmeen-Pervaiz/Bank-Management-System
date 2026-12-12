@@ -68,11 +68,16 @@
             <label>Account Number</label>
 
             <input
-                type="text"
-                name="account_number"
-                placeholder="Enter account number"
-                required
-            >
+    type="text"
+    name="account_number"
+    placeholder="Enter 12-digit account number"
+    pattern="[0-9]{12}"
+    minlength="12"
+    maxlength="12"
+    title="Account number must contain exactly 12 digits."
+    inputmode="numeric"
+    required
+>
 
             <label>Account Holder Name</label>
 

@@ -2,6 +2,10 @@
 import sqlite3
 import os
 
+from werkzeug.security import generate_password_hash, check_password_hash
+
+
+# DATABASE PATH
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 if os.environ.get("VERCEL"):
@@ -9,12 +13,15 @@ if os.environ.get("VERCEL"):
 else:
     DATABASE_NAME = os.path.join(BASE_DIR, "bank.db")
 
+
+# DATABASE CONNECTION
 def get_connection():
     connection = sqlite3.connect(DATABASE_NAME)
     connection.row_factory = sqlite3.Row
     return connection
 
 
+# INITIALIZE DATABASE
 def initialize_database():
     connection = get_connection()
 
@@ -37,10 +44,19 @@ def initialize_database():
         )
     """)
 
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL
+        )
+    """)
+
     connection.commit()
     connection.close()
 
 
+# GET ALL ACCOUNTS
 def get_all_accounts():
     connection = get_connection()
 
@@ -52,6 +68,7 @@ def get_all_accounts():
     return rows
 
 
+# SAVE ACCOUNT
 def save_account(account_number, name, balance=0):
     connection = get_connection()
 
@@ -67,6 +84,7 @@ def save_account(account_number, name, balance=0):
     connection.close()
 
 
+# UPDATE ACCOUNT BALANCE
 def update_balance(account_number, balance):
     connection = get_connection()
 
@@ -83,9 +101,13 @@ def update_balance(account_number, balance):
     connection.close()
 
 
-def save_transaction(transaction_type, amount,
-                     sender_account=None, receiver_account=None):
-
+# SAVE TRANSACTION
+def save_transaction(
+    transaction_type,
+    amount,
+    sender_account=None,
+    receiver_account=None
+):
     connection = get_connection()
 
     connection.execute(
@@ -101,6 +123,7 @@ def save_transaction(transaction_type, amount,
     connection.close()
 
 
+# DASHBOARD STATISTICS
 def get_dashboard_stats():
     connection = get_connection()
 
@@ -142,11 +165,11 @@ def get_dashboard_stats():
     }
 
 
+# DELETE ACCOUNT
 def delete_account(account_number):
     connection = get_connection()
 
     try:
-        # Check whether account exists
         account = connection.execute(
             """
             SELECT balance FROM accounts
@@ -158,13 +181,12 @@ def delete_account(account_number):
         if account is None:
             raise ValueError("Account not found.")
 
-        # Account balance must be zero
         if abs(account["balance"]) > 0.000001:
             raise ValueError(
                 "Account balance must be zero before deletion."
             )
 
-        # Delete related transaction history
+        # Delete related transactions
         connection.execute(
             """
             DELETE FROM transactions
@@ -188,6 +210,74 @@ def delete_account(account_number):
     except Exception:
         connection.rollback()
         raise
+
+    finally:
+        connection.close()
+
+
+# REGISTER USER
+def register_user(username, password):
+    connection = get_connection()
+
+    try:
+        password_hash = generate_password_hash(password)
+
+        connection.execute(
+            """
+            INSERT INTO users (username, password_hash)
+            VALUES (?, ?)
+            """,
+            (username, password_hash)
+        )
+
+        connection.commit()
+        return True
+
+    except sqlite3.IntegrityError:
+        return False
+
+    finally:
+        connection.close()
+
+
+# CHECK WHETHER USER EXISTS
+def user_exists(username):
+    connection = get_connection()
+
+    try:
+        user = connection.execute(
+            """
+            SELECT id FROM users
+            WHERE username = ?
+            """,
+            (username,)
+        ).fetchone()
+
+        return user is not None
+
+    finally:
+        connection.close()
+
+
+# VERIFY USER LOGIN
+def verify_user(username, password):
+    connection = get_connection()
+
+    try:
+        user = connection.execute(
+            """
+            SELECT password_hash FROM users
+            WHERE username = ?
+            """,
+            (username,)
+        ).fetchone()
+
+        if user and check_password_hash(
+            user["password_hash"], password
+        ):
+            return True
+
+        return False
 
     finally:
         connection.close()

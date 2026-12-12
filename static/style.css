@@ -363,3 +363,137 @@ footer {
         flex-wrap: wrap;
     }
 }
+
+
+
+/* ===== MYBANK LOGIN PAGE ===== */
+
+.simple-login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e8f0fa, #cbdced);
+    font-family: Arial, sans-serif;
+}
+
+.simple-login-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 35px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(23, 59, 101, 0.12);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.simple-login-card h1 {
+    color: #173b65;
+    font-size: 29px;
+    margin: 5px 0 20px;
+}
+
+.simple-login-card h2 {
+    color: #263b50;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.login-description {
+    color: #8491a1;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.simple-login-card form {
+    text-align: left;
+}
+
+.simple-login-card label {
+    display: block;
+    color: #263b50;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 17px 0 8px;
+}
+
+.simple-login-card input {
+    width: 100%;
+    padding: 13px;
+    box-sizing: border-box;
+    border: 1px solid #d7dfe8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.simple-login-card input:focus {
+    border-color: #245b8f;
+    box-shadow: 0 0 5px rgba(36, 91, 143, 0.15);
+}
+
+.simple-login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #173b65;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.simple-login-button:hover {
+    background: #245b8f;
+}
+
+.register-link {
+    color: #788697;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.register-link a {
+    color: #245b8f;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-footer {
+    border-top: 1px solid #edf0f4;
+    margin-top: 25px;
+    padding-top: 17px;
+    color: #9aa5b1;
+    font-size: 11px;
+}
+
+.auth-message {
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .simple-login-card {
+        padding: 27px 22px;
+    }
+}

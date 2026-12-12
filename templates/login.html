@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | MyBank</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="simple-login-page">
+
+    <div class="simple-login-card">
+
+        <div class="login-logo">🏦</div>
+
+        <h1>MyBank</h1>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="login-description">
+            Login to access your banking dashboard.
+        </p>
+
+        {% if message %}
+            <p class="auth-message">{{ message }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="simple-login-button">
+                Login
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">
+                Register here
+            </a>
+        </p>
+
+        <div class="login-footer">
+            © 2026 MyBank. All Rights Reserved.
+        </div>
+
+    </div>
+
+</body>
+</html>
