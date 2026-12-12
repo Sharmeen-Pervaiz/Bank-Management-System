@@ -497,3 +497,61 @@ footer {
         padding: 27px 22px;
     }
 }
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 19px;
+}
+.toggle-password {
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-password:hover {
+    color: #1b4268;
+}
+.sidebar-bottom form {
+    margin-bottom: 18px;
+}
+
+.sidebar-logout {
+    width: 100%;
+    padding: 13px 16px;
+    background: #21496e;
+    color: white;
+    border: 1px solid #456582;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar-logout:hover {
+    background: #c0392b;
+    border-color: #c0392b;
+}
+
+.sidebar-bottom p {
+    color: #a9bfd6;
+    text-align: center;
+}

@@ -29,8 +29,16 @@
         </nav>
 
         <div class="sidebar-bottom">
-            Bank Management System
-        </div>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button type="submit" class="sidebar-logout">
+            <span>↪</span> Logout
+        </button>
+    </form>
+
+    <p>Bank Management System</p>
+
+</div>
 
     </div>
 
@@ -47,10 +55,6 @@
 
             <div class="profile">
                 👤 {{ username }}
-
-                <form method="POST" action="{{ url_for('logout') }}">
-                    <button type="submit">Logout</button>
-                </form>
             </div>
 
         </header>
