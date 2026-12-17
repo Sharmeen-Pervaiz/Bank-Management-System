@@ -224,6 +224,7 @@ def login():
 
             user = get_user_by_email(email)
             print("LOGIN DEBUG:", {"id": user["id"], "email": user["email"], "role": user["role"]} if user else None, flush=True)
+            print("LIVE TURSO HOST:", os.environ.get("TURSO_DATABASE_URL", "").split("//")[-1].split("/")[0], flush=True)
 
             if user is None:
                 message = "User account not found."
