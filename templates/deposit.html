@@ -18,7 +18,11 @@
 
             <nav>
                 <a href="/">Dashboard</a>
+
+                {% if session.get('role') == 'admin' %}
                 <a href="/account">Account Management</a>
+                {% endif %}
+
                 <a href="/deposit" class="active">Deposit</a>
                 <a href="/withdraw">Withdraw</a>
                 <a href="/transfer">Fund Transfer</a>

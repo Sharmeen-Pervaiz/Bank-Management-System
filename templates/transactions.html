@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History - MyBank</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2 class="logo">🏦 MyBank</h2>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav>
+        <a href="/">▦ Dashboard</a>
+        <a href="/account">👤 Account Management</a>
+        <a href="/deposit">💰 Deposit</a>
+        <a href="/withdraw">💳 Withdraw</a>
+        <a href="/transfer">⇄ Fund Transfer</a>
+        <a href="{{ url_for('transactions_page') }}" class="active">
+            📜 Transaction History
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <form method="POST" action="{{ url_for('logout') }}">
+            <button type="submit" class="sidebar-logout">
+                <span>↪</span> Logout
+            </button>
+        </form>
+
+        <p>Bank Management System</p>
+    </div>
+
+</div>
+
+<div class="main-content">
+
+    <header>
+        <div>
+            <h1>Transaction History</h1>
+            <p>View all your banking transactions</p>
+        </div>
+    </header>
+
+    <section class="quick-actions">
+
+        <h2>All Transactions</h2>
+
+        <div style="overflow-x:auto;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Transaction Type</th>
+                        <th>Amount</th>
+                        <th>Sender Account</th>
+                        <th>Receiver Account</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for transaction in transactions %}
+
+                    <tr>
+                        <td>{{ transaction["id"] }}</td>
+
+                        <td>{{ transaction["transaction_type"] }}</td>
+
+                        <td>
+                            Rs. {{ "%.2f"|format(transaction["amount"]) }}
+                        </td>
+
+                        <td>
+                            {{ transaction["sender_account"] or "-" }}
+                        </td>
+
+                        <td>
+                            {{ transaction["receiver_account"] or "-" }}
+                        </td>
+
+                        <td>{{ transaction["created_at"] }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" style="text-align:center;">
+                            No transactions found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Bank Management System. All Rights Reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>

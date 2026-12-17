@@ -26,8 +26,14 @@
             <a href="/deposit">💰 Deposit</a>
             <a href="/withdraw">💳 Withdraw</a>
             <a href="/transfer">⇄ Fund Transfer</a>
+            <a href="{{ url_for('transactions_page') }}">📜 Transaction History</a>
         </nav>
-
+        <a href="{{ url_for('transactions_page') }}" class="action-card">
+            <div class="service-icon">📜</div>
+            <h3>Transaction History</h3>
+            <p>View deposits, withdrawals and fund transfers.</p>
+            <span>View History →</span>
+        </a>
         <div class="sidebar-bottom">
 
     <form method="POST" action="{{ url_for('logout') }}">

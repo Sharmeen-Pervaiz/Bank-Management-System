@@ -20,7 +20,11 @@
 
         <nav>
             <a href="/">▦ Dashboard</a>
+
+            {% if session.get('role') == 'admin' %}
             <a href="/account">👤 Account Management</a>
+            {% endif %}
+
             <a href="/deposit">💰 Deposit</a>
             <a href="/withdraw">💳 Withdraw</a>
             <a href="/transfer" class="active">⇄ Fund Transfer</a>
@@ -53,22 +57,22 @@
             <form method="POST" action="/transfer">
 
                 <label for="sender_number">Sender Account Number</label>
-                <input
-                    type="text"
-                    id="sender_number"
-                    name="sender_number"
-                    placeholder="Enter sender account number"
-                    required
-                >
+                <input type="text" id="sender_number" name="sender_number"
+                    placeholder="Enter 12-digit sender account number"
+                    pattern="[0-9]{12}"
+                    minlength="12"
+                    maxlength="12"
+                    inputmode="numeric"
+                    required>
 
                 <label for="receiver_number">Receiver Account Number</label>
-                <input
-                    type="text"
-                    id="receiver_number"
-                    name="receiver_number"
-                    placeholder="Enter receiver account number"
-                    required
-                >
+                <input type="text" id="receiver_number" name="receiver_number"
+                    placeholder="Enter 12-digit receiver account number"
+                    pattern="[0-9]{12}"
+                    minlength="12"
+                    maxlength="12"
+                    inputmode="numeric"
+                    required>
 
                 <label for="amount">Transfer Amount</label>
                 <input

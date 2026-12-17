@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Account Requests - MyBank</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5fb;
+            color: #263248;
+        }
+
+        .requests-container {
+            max-width: 1250px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .requests-header {
+            background: linear-gradient(135deg, #172554, #4338ca);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(30, 41, 100, 0.15);
+        }
+
+        .requests-header h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        .requests-header p {
+            margin: 0 0 20px;
+            color: #e0e7ff;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 10px 18px;
+            background: white;
+            color: #3730a3;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: #e0e7ff;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            overflow-x: auto;
+        }
+
+        .table-card h2 {
+            margin: 0 0 20px;
+            color: #1e293b;
+            font-size: 21px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #eef2ff;
+            color: #3730a3;
+            text-align: left;
+            padding: 15px 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #9a6700;
+        }
+
+        .approved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-buttons form {
+            margin: 0;
+        }
+
+        .action-buttons button {
+            border: none;
+            padding: 9px 13px;
+            border-radius: 7px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: #16a34a;
+        }
+
+        .approve-btn:hover {
+            background: #15803d;
+        }
+
+        .reject-btn {
+            background: #dc2626;
+        }
+
+        .reject-btn:hover {
+            background: #b91c1c;
+        }
+
+        .completed {
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .requests-container {
+                margin: 15px auto;
+                padding: 12px;
+            }
+
+            .requests-header {
+                padding: 22px;
+            }
+
+            .requests-header h1 {
+                font-size: 23px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="requests-container">
+
+    <div class="requests-header">
+        <h1>Account Requests</h1>
+        <p>Review and manage user bank account requests.</p>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="table-card">
+
+        <h2>Customer Requests</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Account Number</th>
+                    <th>Status</th>
+                    <th>Request Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req["full_name"] }}</td>
+                    <td>{{ req["email"] }}</td>
+                    <td>{{ req["account_number"] }}</td>
+
+                    <td>
+                        {% if req["status"] == "Pending" %}
+                            <span class="status pending">Pending</span>
+                        {% elif req["status"] == "Approved" %}
+                            <span class="status approved">Approved</span>
+                        {% else %}
+                            <span class="status rejected">Rejected</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ req["created_at"] }}</td>
+
+                    <td>
+                        {% if req["status"] == "Pending" %}
+                        <div class="action-buttons">
+
+                            <form method="POST"
+                                  action="{{ url_for('handle_account_request',
+                                  request_id=req['id'], action='approve') }}">
+
+                                <button type="submit"
+                                        class="approve-btn">
+                                    Approve
+                                </button>
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('handle_account_request',
+                                  request_id=req['id'], action='reject') }}">
+
+                                <button type="submit"
+                                        class="reject-btn">
+                                    Reject
+                                </button>
+                            </form>
+
+                        </div>
+                        {% else %}
+                            <span class="completed">Completed</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-message">
+                        No account requests found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>

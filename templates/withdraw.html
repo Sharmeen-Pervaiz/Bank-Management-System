@@ -18,7 +18,9 @@
 
             <nav>
                 <a href="/">Dashboard</a>
+                {% if session.get('role') == 'admin' %}
                 <a href="/account">Account Management</a>
+                {% endif %}
                 <a href="/deposit">Deposit</a>
                 <a href="/withdraw" class="active">Withdraw</a>
                 <a href="/transfer">Fund Transfer</a>
@@ -41,7 +43,11 @@
                         type="text"
                         id="account_number"
                         name="account_number"
-                        placeholder="Enter account number"
+                        placeholder="Enter 12-digit account number"
+                        pattern="[0-9]{12}"
+                        minlength="12"
+                        maxlength="12"
+                        inputmode="numeric"
                         required
                     >
 

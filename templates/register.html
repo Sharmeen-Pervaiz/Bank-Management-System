@@ -212,12 +212,25 @@
               class="auth-form">
 
             <div class="form-group">
-                <label>Username</label>
+                <label>Full Name</label>
 
                 <input
                     type="text"
-                    name="username"
-                    placeholder="Create username"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
                     required
                 >
             </div>
@@ -234,6 +247,7 @@
                         placeholder="Create password"
                         minlength="8"
                         maxlength="20"
+                        autocomplete="new-password"
                         required
                     >
 
@@ -243,7 +257,6 @@
                         onclick="togglePassword('password', this)"
                         aria-label="Show password"
                     >
-                        <!-- Initially closed eye -->
                         <svg viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -269,6 +282,7 @@
                         placeholder="Confirm your password"
                         minlength="8"
                         maxlength="20"
+                        autocomplete="new-password"
                         required
                     >
 
@@ -278,7 +292,6 @@
                         onclick="togglePassword('confirm_password', this)"
                         aria-label="Show password"
                     >
-                        <!-- Initially closed eye -->
                         <svg viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round">
@@ -323,7 +336,6 @@ function togglePassword(id, button) {
 
     if (passwordInput.type === "password") {
 
-        // Open eye: Show password
         passwordInput.type = "text";
 
         button.setAttribute("aria-label", "Hide password");
@@ -339,7 +351,6 @@ function togglePassword(id, button) {
 
     } else {
 
-        // Closed eye: Hide password
         passwordInput.type = "password";
 
         button.setAttribute("aria-label", "Show password");
@@ -350,8 +361,7 @@ function togglePassword(id, button) {
                  stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 3l18 18"/>
                 <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
-                <path d="M6.6 6.6C3.6 8.5 2 12 2 12s3.6 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
+                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7c-1.2 0-2.3-.2-3.3-.6"/>
             </svg>
         `;
     }
