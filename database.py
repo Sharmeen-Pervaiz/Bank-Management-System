@@ -1,7 +1,8 @@
-
 import sqlite3
+import turso_serverless
 import os
 import math
+
 from werkzeug.security import generate_password_hash, check_password_hash
 
 
@@ -13,14 +14,32 @@ if os.environ.get("VERCEL"):
 else:
     DATABASE_NAME = os.path.join(BASE_DIR, "bank.db")
 
+class DatabaseRow:
+    def __init__(self, cursor, row):
+        self.values = tuple(row)
+        self.columns = [col[0] for col in cursor.description]
+        self.data = dict(zip(self.columns, self.values))
 
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return self.values[key]
+        return self.data[key]
+
+    def keys(self):
+        return self.data.keys()
 # DATABASE CONNECTION
 def get_connection():
+    if os.environ.get("VERCEL"):
+        connection = turso_serverless.connect(
+            os.environ["TURSO_DATABASE_URL"],
+            auth_token=os.environ["TURSO_AUTH_TOKEN"]
+        )
+        connection.row_factory = DatabaseRow
+        return connection
+
     connection = sqlite3.connect(DATABASE_NAME)
     connection.row_factory = sqlite3.Row
     return connection
-
-
 # INITIALIZE DATABASE AND SAFE MIGRATION
 def initialize_database():
     connection = get_connection()
@@ -121,6 +140,7 @@ def initialize_database():
                 FOREIGN KEY (user_id) REFERENCES users(id)
             )
         """)
+        connection.commit()
 
     except Exception:
         connection.rollback()
@@ -240,7 +260,7 @@ def update_account_request_status(request_id, status):
     connection = get_connection()
 
     try:
-        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("BEGIN")
 
         request = connection.execute(
             """
@@ -451,7 +471,7 @@ def process_deposit(account_number, amount):
     connection = get_connection()
 
     try:
-        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("BEGIN")
 
         account = connection.execute(
             "SELECT balance FROM accounts WHERE account_number = ?",
@@ -496,7 +516,7 @@ def process_withdraw(account_number, amount):
     connection = get_connection()
 
     try:
-        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("BEGIN")
 
         account = connection.execute(
             "SELECT balance FROM accounts WHERE account_number = ?",
@@ -545,7 +565,7 @@ def process_transfer(sender_number, receiver_number, amount):
     connection = get_connection()
 
     try:
-        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("BEGIN")
 
         sender = connection.execute(
             "SELECT balance FROM accounts WHERE account_number = ?",
@@ -811,7 +831,7 @@ def register_user(full_name, email, password):
         connection.commit()
         return True
 
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, turso_serverless.IntegrityError):
         return False
 
     finally:
@@ -838,7 +858,7 @@ def create_admin_user(full_name, email, password):
         connection.commit()
         return True
 
-    except sqlite3.IntegrityError:
+    except (sqlite3.IntegrityError, turso_serverless.IntegrityError):
         return False
 
     finally:
@@ -959,7 +979,7 @@ def reset_user_password(token_hash, new_password, current_time):
     connection = get_connection()
 
     try:
-        connection.execute("BEGIN IMMEDIATE")
+        connection.execute("BEGIN")
 
         reset_record = connection.execute(
             """

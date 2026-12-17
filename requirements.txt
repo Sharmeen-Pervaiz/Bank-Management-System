@@ -2,3 +2,4 @@ Flask
 pytest
 gunicorn
 Flask-Mail
+turso_serverless

@@ -3,3 +3,5 @@ __pycache__/
 bank.db
 Bank-Management-System-backup/
 bank_backup_before_user_delete.db
+.vercel
+.env*
