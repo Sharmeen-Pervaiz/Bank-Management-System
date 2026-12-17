@@ -223,6 +223,7 @@ def login():
         elif verify_user(email, password):
 
             user = get_user_by_email(email)
+            print("LOGIN DEBUG:", {"id": user["id"], "email": user["email"], "role": user["role"]} if user else None, flush=True)
 
             if user is None:
                 message = "User account not found."
