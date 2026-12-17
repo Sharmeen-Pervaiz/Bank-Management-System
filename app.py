@@ -15,6 +15,7 @@ from withdraw import withdraw as make_withdraw
 from fund_transfer import transfer as make_transfer
 from database import (
     initialize_database,
+    get_connection,
     create_password_reset,
     get_password_reset,
     reset_user_password,
@@ -204,6 +205,7 @@ def register():
     return render_template("register.html", message=message)
 
 
+
 # LOGIN
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -217,30 +219,45 @@ def login():
         if not email or not password:
             message = "Please enter email and password."
 
-        elif not user_exists(email):
-            message = "Please register first!"
-
-        elif verify_user(email, password):
-
-            user = get_user_by_email(email)
-            print("LOGIN DEBUG:", {"id": user["id"], "email": user["email"], "role": user["role"]} if user else None, flush=True)
-            print("LIVE TURSO HOST:", os.environ.get("TURSO_DATABASE_URL", "").split("//")[-1].split("/")[0], flush=True)
-
-            if user is None:
-                message = "User account not found."
-
-            else:
-                session.clear()
-
-                session["user_id"] = user["id"]
-                session["email"] = user["email"]
-                session["full_name"] = user["full_name"]
-                session["role"] = user["role"]
-
-                return redirect(url_for("dashboard"))
-
         else:
-            message = "Invalid email or password!"
+            connection = get_connection()
+
+            try:
+                user = connection.execute(
+                    "SELECT * FROM users WHERE email = ?",
+                    (email,)
+                ).fetchone()
+
+                print(
+                    "LIVE LOGIN USER:",
+                    {
+                        "id": user["id"],
+                        "email": user["email"],
+                        "role": user["role"]
+                    } if user else None,
+                    flush=True
+                )
+
+                if user is None:
+                    message = "Please register first!"
+
+                elif not verify_user(email, password):
+                    message = "Invalid email or password!"
+
+                else:
+                    session.clear()
+                    session["user_id"] = user["id"]
+                    session["email"] = user["email"]
+                    session["full_name"] = user["full_name"]
+                    session["role"] = user["role"]
+
+                    if user["role"] == "admin":
+                        return redirect(url_for("admin_dashboard"))
+
+                    return redirect(url_for("user_dashboard"))
+
+            finally:
+                connection.close()
 
     return render_template("login.html", message=message)
 # FORGOT PASSWORD
@@ -253,6 +270,7 @@ def forgot_password():
         email = request.form.get("email", "").strip().lower()
 
         user = get_user_by_email(email)
+        
 
         # Generic response to avoid revealing registered emails
         message = (

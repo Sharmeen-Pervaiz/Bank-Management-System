@@ -29,10 +29,13 @@ class DatabaseRow:
         return self.data.keys()
 # DATABASE CONNECTION
 def get_connection():
-    if os.environ.get("VERCEL"):
+    turso_url = os.environ.get("TURSO_DATABASE_URL")
+    turso_token = os.environ.get("TURSO_AUTH_TOKEN")
+
+    if turso_url and turso_token:
         connection = turso_serverless.connect(
-            os.environ["TURSO_DATABASE_URL"],
-            auth_token=os.environ["TURSO_AUTH_TOKEN"]
+            turso_url,
+            auth_token=turso_token
         )
         connection.row_factory = DatabaseRow
         return connection
